@@ -280,7 +280,7 @@ which defines all of the built-in executors.
 ## Snippet rendering threads
 
 Because some `+render` code blocks can take some time to be rendered into an image, especially if you're using 
-[mermaid](https://mermaid.js.org/) charts, this is run asychronously. The number of threads used to render these, which 
+[mermaid](https://mermaid.js.org/) charts, this is run asynchronously. The number of threads used to render these, which 
 defaults to 2, can be configured by setting:
 
 ```yaml
