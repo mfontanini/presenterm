@@ -19,12 +19,12 @@ use crate::{
         printer::{TerminalError, TerminalIo},
     },
 };
-use image::{DynamicImage, ImageError};
+use image::{DynamicImage, ImageDecoder, ImageError, ImageReader, metadata::Orientation};
 use std::{
     borrow::Cow,
     collections::HashMap,
     fmt, io,
-    path::PathBuf,
+    path::{Path, PathBuf},
     sync::{Arc, Mutex},
 };
 
@@ -187,6 +187,13 @@ impl ImageRegistry {
                 (ImageSource::Filesystem(path.clone()), Some(path.clone()))
             }
         };
+        let spec = match spec {
+            ImageSpec::Filesystem(path) => match load_reoriented_image(&path)? {
+                Some(image) => ImageSpec::Generated(image),
+                None => ImageSpec::Filesystem(path),
+            },
+            spec => spec,
+        };
         let resource = self.printer.register(spec)?;
         let image = Image::new(resource, source);
         if let Some(key) = cache_key {
@@ -198,6 +205,18 @@ impl ImageRegistry {
     pub(crate) fn clear(&self) {
         self.images.lock().unwrap().clear();
     }
+}
+
+/// Loads the image at the given path if its EXIF orientation requires rotating or flipping it.
+pub(crate) fn load_reoriented_image(path: &Path) -> Result<Option<DynamicImage>, RegisterImageError> {
+    let mut decoder = ImageReader::open(path)?.with_guessed_format()?.into_decoder()?;
+    let orientation = decoder.orientation()?;
+    if orientation == Orientation::NoTransforms {
+        return Ok(None);
+    }
+    let mut image = DynamicImage::from_decoder(decoder)?;
+    image.apply_orientation(orientation);
+    Ok(Some(image))
 }
 
 pub(crate) enum ImageSpec {
@@ -262,5 +281,21 @@ impl PrintImageError {
         S: Into<Cow<'static, str>>,
     {
         Self::Other(message.into())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rstest::rstest;
+
+    #[rstest]
+    #[case::ascii(ImagePrinter::Ascii(AsciiPrinter))]
+    #[case::raw(ImagePrinter::Raw(RawPrinter))]
+    fn exif_orientation(#[case] printer: ImagePrinter) {
+        let registry = ImageRegistry::new(Arc::new(printer));
+        let path = PathBuf::from("src/terminal/image/fixtures/orientation-6.jpg");
+        let image = registry.register(ImageSpec::Filesystem(path)).expect("register failed");
+        assert_eq!(image.image().dimensions(), (2, 4));
     }
 }

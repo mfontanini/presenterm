@@ -1,7 +1,7 @@
 use crate::{
     terminal::image::{
         Image,
-        printer::{ImageRegistry, ImageSpec, RegisterImageError},
+        printer::{ImageRegistry, ImageSpec, RegisterImageError, load_reoriented_image},
     },
     theme::{raw::PresentationTheme, registry::LoadThemeError},
 };
@@ -103,7 +103,10 @@ impl Resources {
     }
 
     pub(crate) fn load_dynamic_image(&self, path: &Path) -> Result<image::DynamicImage, RegisterImageError> {
-        image::open(path).map_err(RegisterImageError::Image)
+        match load_reoriented_image(path)? {
+            Some(image) => Ok(image),
+            None => image::open(path).map_err(RegisterImageError::Image),
+        }
     }
 
     /// Register a generated (in-memory) image.
