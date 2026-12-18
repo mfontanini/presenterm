@@ -69,6 +69,7 @@ Here are some talks and demos that feature _presenterm_:
 - [Using Nix on Apple Silicon and declarative development environments][NiXOS-and-Dev] by [pwnwriter][pwnwriter-github]
 - [Hayasen: A Robust Embedded Rust Library which supports multiple sensors][hayasen] by [Vaishnav-Sabari-Girish][vaishnav]
 - [Using ratatui in Embedded sytems : Meet Mousefood][mousefood] by [Vaishnav-Sabari-Girish][vaishnav]
+- [A terminal first Serial Monitor in Rust: ComChan][comchan] by [Vaishnav-Sabari-Girish][vaishnav]
 
 Gave a talk using _presenterm_? We would love to feature it here! Open a PR or issue to get it added.
 
@@ -106,8 +107,9 @@ Gave a talk using _presenterm_? We would love to feature it here! Open a PR or i
 [orhun-github]: https://github.com/orhun
 [NiXOS-and-Dev]: https://github.com/pwnwriter/PTN11
 [pwnwriter-github]: https://github.com/pwnwriter
-[hayasen]: https://github.com/Vaishnav-Sabari-Girish/rust_bangalore_oct_2025
+[hayasen]: https://codeberg.org/Vaishnav-Sabari-Girish/presentations/src/branch/main/hayasen/README.md
 [vaishnav]: https://github.com/Vaishnav-Sabari-Girish
-[mousefood]: https://github.com/Vaishnav-Sabari-Girish/rust_bangalore_december_2025/
+[mousefood]: https://codeberg.org/Vaishnav-Sabari-Girish/presentations/src/branch/main/mousefood/README.md
 [sermuns-github]: https://github.com/sermuns
 [are-we-ratatui-yet]: https://www.youtube.com/watch?v=nUzT3t-bjME
+[comchan]: https://codeberg.org/Vaishnav-Sabari-Girish/presentations/src/branch/main/comchan/README.md
