@@ -60,6 +60,7 @@ See the [introduction page][docs-introduction] to learn more.
 
 Here are some talks and demos that feature _presenterm_:
 
+- [Make your APIs work for Agents][make-your-apis-work-for-agents] by [Vincenzo Chianese][vncz-github]
 - [Are we Ratatui yet?][are-we-ratatui-yet] by [Samuel Åkesson][sermuns-github]
 - [If it can compute, it can run Ratatui][it-can-run-ratatui] by [Orhun Parmaksız][orhun-github]
 - [Building Embedded TUIs with Rust & Ratatui][building-embedded-tuis] by [Orhun Parmaksız][orhun-github]
@@ -110,4 +111,6 @@ Gave a talk using _presenterm_? We would love to feature it here! Open a PR or i
 [vaishnav]: https://github.com/Vaishnav-Sabari-Girish
 [mousefood]: https://github.com/Vaishnav-Sabari-Girish/rust_bangalore_december_2025/
 [sermuns-github]: https://github.com/sermuns
+[vncz-github]: https://github.com/XVincentX
 [are-we-ratatui-yet]: https://www.youtube.com/watch?v=nUzT3t-bjME
+[make-your-apis-work-for-agents]: https://www.youtube.com/watch?v=9ebdbOLm5xs
