@@ -141,6 +141,10 @@ pub(crate) struct SlideTitleStyle {
     #[serde(default)]
     pub(crate) prefix: Option<String>,
 
+    /// The suffix to be added to the last line of the slide title.
+    #[serde(default)]
+    pub(crate) suffix: Option<String>,
+
     /// Whether to use bold font for slide titles.
     #[serde(default)]
     pub(crate) bold: Option<bool>,
@@ -198,6 +202,10 @@ pub(crate) struct HeadingStyle {
     /// This allows adding text like "->" to every heading.
     #[serde(default)]
     pub(crate) prefix: Option<String>,
+
+    /// The suffix to be added to this heading.
+    #[serde(default)]
+    pub(crate) suffix: Option<String>,
 
     /// The colors to be used.
     #[serde(default)]

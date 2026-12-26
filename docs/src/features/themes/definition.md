@@ -226,6 +226,9 @@ slide_title:
   # The prefix to use for the slide title.
   prefix: "██"
 
+  # Appended to the last line of a slide title, after a space.
+  suffix: "██"
+
   # The font size to use.
   font_size: 2
 
@@ -263,6 +266,9 @@ headings:
   h1:
     # The prefix to use for the heading
     prefix: "██"
+
+    # Appended after a space. Omit it or use an empty string for no suffix.
+    suffix: "██"
 
     # The colors to use.
     colors:
