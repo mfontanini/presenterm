@@ -13,6 +13,7 @@ impl PresentationBuilder<'_, '_> {
 
         let mut style = self.theme.slide_title.clone();
         self.push_line_breaks(style.padding_top as usize);
+        let line_count = text.len();
         for (index, title_line) in text.into_iter().enumerate() {
             let mut title_line = title_line.resolve(&self.theme.palette)?;
             self.slide_state.title.get_or_insert_with(|| title_line.clone());
@@ -23,6 +24,9 @@ impl PresentationBuilder<'_, '_> {
                     prefix.push(' ');
                     title_line.0.insert(0, Text::from(prefix));
                 }
+            }
+            if index + 1 == line_count && !style.suffix.is_empty() {
+                title_line.0.push(Text::from(format!(" {}", style.suffix)));
             }
             if let Some(font_size) = self.slide_state.font_size {
                 style.style = style.style.size(font_size);
@@ -68,6 +72,9 @@ impl PresentationBuilder<'_, '_> {
                 prefix.push(' ');
                 text.0.insert(0, Text::from(prefix));
             }
+        }
+        if let Some(suffix) = style.suffix.as_ref().filter(|s| !s.is_empty()) {
+            text.0.push(Text::from(format!(" {suffix}")));
         }
         text.apply_style(&style.style);
 
@@ -125,6 +132,47 @@ title
         let lines = Test::new(input).render().rows(2).columns(7).into_lines();
         let expected = &["       ", "# title"];
         assert_eq!(lines, expected);
+    }
+
+    #[test]
+    fn heading_suffix() {
+        let input = "---
+theme:
+  override:
+    headings:
+      h1:
+        prefix: '['
+        suffix: ']'
+      h2:
+        suffix: '!'
+      h3:
+        suffix: ''
+---
+
+# A
+## **B**
+### C
+";
+        let lines = Test::new(input).render().rows(6).columns(5).into_lines();
+        assert_eq!(lines, &["     ", "[ A ]", "     ", "B !  ", "     ", "C    "]);
+    }
+
+    #[test]
+    fn multiline_slide_title_suffix() {
+        let input = "---
+theme:
+  override:
+    slide_title:
+      prefix: '['
+      suffix: ']'
+---
+
+one\\
+two
+===
+";
+        let lines = Test::new(input).render().rows(3).columns(5).into_lines();
+        assert_eq!(lines, &["     ", "[ one", "two ]"]);
     }
 
     #[test]

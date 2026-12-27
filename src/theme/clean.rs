@@ -162,6 +162,7 @@ pub(crate) struct SlideTitleStyle {
     pub(crate) padding_bottom: u8,
     pub(crate) style: TextStyle,
     pub(crate) prefix: String,
+    pub(crate) suffix: String,
 }
 
 impl SlideTitleStyle {
@@ -181,6 +182,7 @@ impl SlideTitleStyle {
             underlined,
             font_size,
             prefix,
+            suffix,
         } = raw;
         let colors = colors.resolve(palette)?;
         let mut style = TextStyle::colored(colors).size(options.adjust_font_size(*font_size));
@@ -200,6 +202,7 @@ impl SlideTitleStyle {
             padding_bottom: padding_bottom.unwrap_or_default(),
             style,
             prefix: prefix.clone().unwrap_or_default(),
+            suffix: suffix.clone().unwrap_or_default(),
         })
     }
 }
@@ -236,6 +239,7 @@ impl HeadingStyles {
 pub(crate) struct HeadingStyle {
     pub(crate) alignment: Option<Alignment>,
     pub(crate) prefix: Option<String>,
+    pub(crate) suffix: Option<String>,
     pub(crate) style: TextStyle,
 }
 
@@ -245,7 +249,7 @@ impl HeadingStyle {
         palette: &ColorPalette,
         options: &ThemeOptions,
     ) -> Result<Self, ProcessingThemeError> {
-        let raw::HeadingStyle { alignment, prefix, colors, font_size, bold, underlined, italics } = raw;
+        let raw::HeadingStyle { alignment, prefix, suffix, colors, font_size, bold, underlined, italics } = raw;
         let alignment = alignment.clone().map(Into::into);
         let mut style = TextStyle::colored(colors.resolve(palette)?).size(options.adjust_font_size(*font_size));
         if bold.unwrap_or_default() {
@@ -257,7 +261,7 @@ impl HeadingStyle {
         if italics.unwrap_or_default() {
             style = style.italics();
         }
-        Ok(Self { alignment, prefix: prefix.clone(), style })
+        Ok(Self { alignment, prefix: prefix.clone(), suffix: suffix.clone(), style })
     }
 }
 
