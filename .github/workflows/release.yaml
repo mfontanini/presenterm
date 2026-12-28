@@ -46,6 +46,7 @@ jobs:
           - { OS: macos-latest, TARGET: "aarch64-apple-darwin" }
           - { OS: windows-latest, TARGET: "x86_64-pc-windows-msvc" }
           - { OS: windows-latest, TARGET: "i686-pc-windows-msvc" }
+          - { OS: windows-latest, TARGET: "aarch64-pc-windows-msvc" }
 
     steps:
       - name: Checkout the repository
